@@ -168,40 +168,32 @@ namespace BeyondTheRoad.Scenes
         {
             var r = g.R; var tx = g.Text;
 
-            // 1. مستطيل الإشارة (على اليمين)
-            // طولنا المستطيل لـ 190 عشان يشيل السطور الأربعة براحة
             float px = 1150, py = 870, w = 380, h = 190;
             Shapes.RoundRect(r, px, py - h, w, h, 12, Colors.Rgb(10, 16, 30, 0.85f));
 
-            // توزيع السطور بمسافات متساوية (الفرق بين كل سطر والتاني 38 بكسل)
-            // السطر الأول: 840
             tx.Draw("TRAFFIC LIGHT", px + 20, 840, 0.7f, Colors.Rgb(190, 205, 230));
 
             string st = Traffic.State == LightState.Red ? "RED" : Traffic.State == LightState.Yellow ? "YELLOW" : "GREEN";
             Color4 sc = Traffic.State == LightState.Red ? Colors.Rgb(255, 80, 80) : Traffic.State == LightState.Yellow ? Colors.Rgb(255, 210, 60) : Colors.Rgb(80, 235, 120);
-
-            // السطر التاني: 800
+ 
             tx.Draw(st, px + 20, 800, 0.9f, sc);
-
-            // السطر التالت: 760
+          
             tx.Draw("VIOLATIONS: " + Traffic.Violations, px + 20, 760, 0.6f, Colors.White);
 
             string msg = Traffic.State == LightState.Red ? "RED LIGHT - STOP" : Traffic.State == LightState.Yellow ? "YELLOW - SLOW DOWN" : "GREEN LIGHT - GO";
 
-            // السطر الرابع: 720 (المستطيل بينتهي عند 680، فده هيدي مساحة أمان 40 بكسل من تحت)
+            
             tx.Draw(msg, px + 20, 720, 0.65f, sc);
 
-            // رسالة التحذير (لو فيه مخالفة)
+            //Warnining Message
             if (Traffic.WarningTimer > 0f)
             {
                 float boxW = 600, boxH = 60;
                 float boxX = 500;
                 float boxY = 450;
-
-                // 1. رسم المستطيل الأحمر
+             
                 Shapes.RoundRect(r, boxX, boxY, boxW, boxH, 12, Colors.Rgb(150, 15, 20, 0.9f));
-
-                // 2. رسم النص (استخدمنا boxY + 25 عشان يبقى في النص بالظبط)
+               
                 tx.Draw("WARNING: RED LIGHT VIOLATION!", boxX + (boxW / 2), boxY + 37, 0.8f, Colors.Rgb(255, 255, 0), true);
             }
         }

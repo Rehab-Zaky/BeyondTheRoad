@@ -37,8 +37,6 @@ namespace BeyondTheRoad.Scenes
             Props.SunMoon(r, t, 1330, 760, Clock, Colors.Rgb(255, 200, 80));
             for (int i = 0; i < 3; i++) Props.Cloud(r, t, Props.Wrap(i * 700 + _cloudX * (0.8f + 0.3f * i), 2300f) - 300, 730 - i * 45, 0.8f + 0.25f * i);
 
-            // 1. رسم الأرضية الرملية الأساسية اللي هتشيل الأهرامات (تغطية الفراغ الأزرق)
-            // غيرنا الارتفاع عشان يغطي المسافة لحد الأهرامات
             Shapes.RectV(r, 0, 150, Renderer2D.WorldW, 250, t.Mix(0xd4a762, 0x1e1e34), t.Mix(0xe3c48c, 0x2a2a48));
 
             // distant dunes + haze
@@ -49,17 +47,13 @@ namespace BeyondTheRoad.Scenes
             DrawPyramid(r, t, 1150, 310, 400, 222, false, 0);    // Khufu (right, farther)
             DrawPyramid(r, t, 640, 305, 430, 262, true, 1);       // Khafre (limestone cap)
             DrawPyramid(r, t, 330 + 150, 300, 340, 190, false, 2); // Menkaure (nearest, smaller, dark casing band)
-
-            // haze at the base to blend with desert (غيرنا اللون ليكون رمللي أكتر)
+           
             Shapes.RectV(r, 0, 300, Renderer2D.WorldW, 60, Colors.Alpha(t.Mix(0xe3c48c, 0x2a2a48), 0.8f), Colors.Alpha(t.Mix(0xe3c48c, 0x2a2a48), 0f));
 
-            // التل التاني (قبل الطريق)
             Props.Ridge(r, 214, 60, 200, d * 0.12f, 5.3f, t.Mix(0xe8c88a, 0x23233c), t.Mix(0xd9b673, 0x1a1a30));
 
-            // 2. الأرضية القريبة من الطريق (تم توحيد لونها لتكون رملية)
             Shapes.RectV(r, 0, 150, Renderer2D.WorldW, 70, t.Mix(0xd4a762, 0x1e1e34), t.Mix(0xc49958, 0x171728));
 
-            // roadside desert details at road speed
             Row(d, 420, 80, (sx, i) => { if (Hash(i) > 0.35f) Props.Palm(r, t, sx, 222 + Hash(i + 2) * 22, 0.8f + Hash(i + 7) * 0.5f, Clock, i); });
             Row(d, 130, 0, (sx, i) => DrawRock(r, t, sx + Hash(i) * 80, 214 + Hash(i + 4) * 26, 0.6f + Hash(i + 8)));
             Row(d, 60, 0, (sx, i) => { if (Hash(i + 20) > 0.45f) Props.Grass(r, t, sx, 200 + Hash(i) * 10, Clock, i, 10 + Hash(i) * 10); });
@@ -176,10 +170,7 @@ namespace BeyondTheRoad.Scenes
             Shapes.RoundRect(r, sx, y + 130, w, h, 10, t.Mix(0x3a2a18, 0x100a06));
             Shapes.RoundRect(r, sx + 6, y + 136, w - 12, h - 12, 8, t.Mix(0x7a4e1e, 0x24180c));
 
-            // 1. صغرنا حجم الخط لـ 0.9f عشان يدخل جوه اللافتة
             g.Text.Draw("EGYPTIAN HERITAGE", sx + w * 0.5f, y + 205, 0.9f, t.Mix(Colors.Rgb(255, 232, 170), Colors.Rgb(255, 232, 170)), true);
-
-            // 2. صغرنا حجم الخط التاني لـ 0.75f وظبطناه تحته
             g.Text.Draw("- GIZA PYRAMIDS -", sx + w * 0.5f, y + 160, 0.75f, Colors.Rgb(255, 214, 120), true);
         }
     }

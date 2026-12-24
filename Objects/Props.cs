@@ -44,7 +44,6 @@ namespace BeyondTheRoad.Objects
                 float a = 1f - n;
                 r.Push(Transformations.Scale(pulse) * Transformations.Translate(x, y));   // pulsing sun
                 Shapes.DrawCircle(r, 0, 0, 70, Colors.Alpha(sunCol, 0.35f * a), Colors.Alpha(sunCol, 0f), 32);
-                // لون المركز أصفر فاتح مضيء (قريب من الأبيض الدافئ) والحافة بلون sunCol الأصفر
                 Shapes.DrawCircle(r, 0, 0, 38, Colors.Rgb(255, 255, 235, a), Colors.Alpha(sunCol, a), 32);
                 r.Pop();
                 r.Push(Transformations.Rotate(time * 0.25f) * Transformations.Translate(x, y)); // rotating rays

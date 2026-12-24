@@ -248,23 +248,19 @@ namespace BeyondTheRoad.Scenes
             var r = g.R; var tx = g.Text;
             float rem = Math.Max(0f, (DestCenter - g.Ctl.Distance) / 10f);
 
-            // 1. لوحة المسافة / الوصول (فوق يمين)
-            // وسعنا المستطيل لـ 480، وبدأناه من 1080 عشان النص الطويل ياخد راحته
             float px = 1080, py = 820, w = 480, h = 70;
             Shapes.RoundRect(r, px, py, w, h, 12, Colors.Rgb(10, 16, 30, 0.85f));
 
-            // النص الأول (المسافة أو ARRIVED) - صغرنا الخط لـ 0.8f وحطيناه في نص المستطيل
+
             tx.Draw(_arrived ? "ARRIVED" : "DISTANCE TO FACULTY: " + (int)rem + " m", px + (w / 2), py + 45, 0.8f, Colors.Rgb(220, 230, 250), true);
 
-            // النص التاني (Press R) - صغرناه لـ 0.65f ونزلناه شوية عشان يبان جوه المستطيل
             tx.Draw("Press R to drive again", px + (w / 2), py + 15, 0.65f, Colors.Rgb(150, 165, 195), true);
 
-            // 2. لوحة الوصول (في النص)
+
             if (_arrived)
             {
                 float a = _arriveT;
 
-                // المستطيل الكبير في النص (سيبنا ده زي ما هو لأنه ظبط في الصورة الأولى)
                 Shapes.RoundRect(r, 350, 380, 900, 220, 18, Colors.Rgb(10, 16, 36, 0.85f * a));
 
                 tx.Draw("DESTINATION REACHED", 800, 540, 1.4f, Colors.Rgb(120, 240, 160, a), true);
